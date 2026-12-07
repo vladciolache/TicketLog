@@ -1,0 +1,6 @@
+# Personal ticket data: never commit
+TicketLog-data.json
+Backups/
+*.xlsx
+*.xls
+*.csv
