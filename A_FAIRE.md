@@ -1,6 +1,6 @@
 # Ticket Log : idées pour plus tard
 
-Version actuelle : 2.1 (TicketLog.html)
+Version actuelle : 3.0 (TicketLog.html)
 
 ## En attente (retiré en 1.8, à revoir plus tard)
 
@@ -13,6 +13,7 @@ Version actuelle : 2.1 (TicketLog.html)
 
 ## Historique des versions
 - 2.1 : retrait du choix de couleur (retour au bleu marin d'origine)
+- 3.0 : look épuré (menu ⚙️ pour Import, Export, dossier, Backups, thème et langue), bouton Save qui crée aussi une copie dans Backups, chiffres clés cliquables, liste avec moins de colonnes
 - 2.0 : bouton Save + Ctrl+S
 - 1.9 : page pleine largeur, description sur 3 lignes, bouton Complete dans sa propre colonne
 - 1.8 : modèles de messages cachés

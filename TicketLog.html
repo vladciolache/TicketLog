@@ -50,7 +50,7 @@ h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:-.01em}
 .tab{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--mute);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 .tabs{overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap;flex:none}
-#kpis.hide+.tabs{margin-top:20px}
+#kpis.hide+.tabs{margin-top:24px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .fby{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fby label{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
@@ -201,6 +201,66 @@ footer{color:var(--mute);font-size:12.5px;padding:28px 0}
  .hrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}
 }
 @media(prefers-reduced-motion:reduce){.drawer,.toast,.prog div{transition:none}}
+/* ---- 3.0 clean look ---- */
+:root{--line:#1a3157;--panel:#0d1d38}
+:root[data-theme=light]{--line:#e3e8f1;--panel:#f7f9fc}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.top{padding-block:18px;gap:10px}
+h1{font-size:20px;font-weight:600}
+.brand svg{width:32px;height:32px}
+.btn{border-radius:10px}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--mute)}
+.btn.quiet:hover{color:var(--ink);border-color:var(--line)}
+.saveinfo{font-size:12.5px;color:var(--mute);display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.saveinfo .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.menuw{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:280px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:25;display:none}
+.menu.on{display:block}
+.menu .btn{width:100%;justify-content:flex-start;background:transparent;border-color:transparent;min-height:40px}
+.menu .btn:hover{background:var(--panel2);border-color:transparent}
+.menu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px;font-size:13.5px;color:var(--mute)}
+.mver{font-size:12px;color:var(--mute);padding:6px 8px 2px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 4px;margin:26px 0 18px}
+.stat{border:0;background:transparent;text-align:left;cursor:pointer;padding:6px 14px 8px;border-radius:10px;color:var(--mute);display:flex;flex-direction:column;gap:2px;border-bottom:2px solid transparent}
+.stat:first-child{padding-left:4px}
+.stat b{font-size:26px;line-height:1.1;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;white-space:nowrap}
+.stat:hover{background:var(--panel)}
+.stat[aria-pressed=true]{border-bottom-color:var(--acc);border-radius:10px 10px 0 0}
+.stat[aria-pressed=true] span{color:var(--ink)}
+.stat.alert b{color:var(--bad)}
+.sep{width:1px;background:var(--line);margin:8px 6px}
+.tabs{margin-bottom:20px}
+.bar{margin-bottom:18px}
+.fby label{font-weight:500}
+.tblw{background:transparent;border:0;border-radius:0}
+th{background:transparent;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:500;padding:10px 14px}
+td{padding:14px 14px}
+tbody tr:hover td{background:var(--panel)}
+tr.late td:first-child{box-shadow:none}
+td.desc{min-width:200px;max-width:0;width:40%}
+td.desc div{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+td.c-client{font-weight:500}
+td.c-type,td.c-date{color:var(--mute);font-size:14px}
+.st{font-weight:500;font-size:12.5px;padding:2px 10px 2px 8px;border-radius:999px;background:transparent!important;display:inline-flex;align-items:center;gap:6px;color:var(--ink)!important}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.Completed::before{background:var(--ok)}.st.Pending::before{background:var(--bad)}.st.Open::before{background:var(--warn)}.st.InProgress::before{background:var(--info)}
+.st::before{flex:none}
+.st{color:var(--ink)}
+.st.Completed,.st.Pending,.st.Open,.st.InProgress{color:var(--ink)}
+.btn.go{background:transparent;color:var(--ok);border-color:var(--ok);font-weight:500}
+.btn.go:hover{background:var(--ok);color:#fff;filter:none}
+.late-tag{font-weight:500}
+footer{padding:36px 0 28px}
+@media(max-width:720px){.c-type,.c-desc{display:none}}
+@media(max-width:560px){
+ .saveinfo{display:none}
+ td.c-date{font-size:13px;color:var(--mute);display:inline}
+ .stat b{font-size:22px}.sep{display:none}
+ td{padding:0}
+ tbody tr{padding:14px 4px;gap:4px 10px}
+}
 </style>
 </head>
 <body>
@@ -211,20 +271,31 @@ footer{color:var(--mute);font-size:12.5px;padding:28px 0}
    <div><h1 data-i="title">Ticket Log</h1><div class="sub" id="subline" data-i="subtitle">IT asset tickets</div></div>
   </div>
   <button class="btn pri" id="bNew"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/></svg><span class="lbl" data-i="newTicket">New ticket</span></button>
+  <span class="saveinfo" id="saveInfo"></span>
   <button class="btn" id="bSave" title="Ctrl+S"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h9.5L14 4.5V14H2z M5 2v4h6V2 M5 14v-5h6v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span class="lbl" data-i="saveNow">Save</span></button>
+  <div class="menuw"><button class="btn quiet" id="bMenu" aria-haspopup="true" aria-expanded="false" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <div class="menu" id="menu" role="menu">
   <button class="btn" id="bImport"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 12v2h12v-2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span class="lbl" data-i="import">Import Excel</span></button>
   <button class="btn" id="bExport"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M2 12v2h12v-2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span class="lbl" data-i="export">Export Excel</span></button>
+  <hr>
   <button class="btn" id="bFolder"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h5l1.5 2h6.5v8h-13z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="lbl" data-i="folder">Save folder</span></button>
   <button class="btn" id="bBackups"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="lbl" data-i="backups">Backups</span></button>
   <button class="btn hide" id="bColor" aria-label="Color"><span class="accsw" id="accSw"></span><span class="lbl" data-i="color">Color</span></button>
+  <hr>
+  <div class="mrow"><span data-i="theme">Theme</span>
   <div class="seg" role="group" aria-label="Theme"><button id="thDark" aria-pressed="true" data-i="dark">Dark</button><button id="thLight" aria-pressed="false" data-i="light">Light</button></div>
+  </div>
+  <div class="mrow"><span data-i="language">Language</span>
   <div class="seg" role="group" aria-label="Language"><button id="lgEn" aria-pressed="true">EN</button><button id="lgFr" aria-pressed="false">FR</button></div>
+  </div>
+  <div class="mver" id="mVer"></div>
+  </div></div>
   <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hide">
  </div>
 </header>
 
 <main class="wrap">
- <div class="kpis" id="kpis"></div>
+ <div class="stats" id="kpis"></div>
  <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="tabList" aria-selected="true" data-i="tickets">Tickets</button>
   <button class="tab" role="tab" id="tabDash" aria-selected="false" data-i="dashboard">Dashboard</button>
@@ -239,9 +310,9 @@ footer{color:var(--mute);font-size:12.5px;padding:28px 0}
    <div class="fby"><label for="fBy" data-i="filterBy">Filter by</label><select id="fBy"></select><select id="fVal" class="hide" aria-label="Value"></select><button class="btn sm ghost hide" id="fClear" data-i="clear">Clear</button></div>
    <div class="fby"><label for="fSort" data-i="sortBy">Sort by</label><select id="fSort"></select></div>
   </div>
-  <div class="chips" id="chips" style="margin-bottom:14px"></div>
+  <div class="chips hide" id="chips"></div>
   <div class="tblw"><table>
-   <thead><tr><th data-i="hNum">Ticket #</th><th data-i="hClient">Client</th><th class="c-type" data-i="hType">Request type</th><th data-i="hAsset">Asset</th><th class="c-desc" data-i="hDesc">Description</th><th class="c-opened" data-i="hOpened">Opened</th><th data-i="hDone">Completed</th><th class="num" data-i="hDays">Days</th><th data-i="hStatus">Status</th><th class="c-act"></th></tr></thead>
+   <thead><tr><th data-i="hNum">Ticket #</th><th data-i="hClient">Client</th><th class="c-type" data-i="hType">Request type</th><th data-i="hStatus">Status</th><th data-i="hDate">Date</th><th class="c-desc" data-i="hDesc">Description</th><th class="c-act"></th></tr></thead>
    <tbody id="rows"></tbody>
   </table>
   <div id="emptyBox" class="empty hide"></div>
@@ -328,7 +399,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>
 {
-const APP_VERSION='2.1', APP_DATE='2026-12-07';
+const APP_VERSION='3.0', APP_DATE='2026-12-10';
 const TYPES=['Evergreening Project','Departure','Break and Fix','Return of Equipment','Laptop Charger Deployment','New Employee','Equipment Retrieval Tracking','Other'];
 const ATYPES=['Laptop','Tablet','Phone','Monitor','Docking Station','Charger','YubiKey','Accessory','Workstation','Other'];
 const STATUSES=['Open','In Progress','Pending','Completed'];
@@ -338,7 +409,7 @@ const FR={'Evergreening Project':'Projet Evergreening','Departure':'Départ','Br
 const T={en:{title:'Ticket Log',subtitle:'IT asset tickets',newTicket:'New ticket',import:'Import Excel',export:'Export Excel',dark:'Dark',light:'Light',tickets:'Tickets',dashboard:'Dashboard',
  search:'Search ticket #, client, asset number, description…',allTypes:'All request types',filterBy:'Filter by',sortBy:'Sort by',newest:'Newest first',oldest:'Oldest first',fbNone:'Nothing (show all)',fbMonth:'Month completed',pick:'Choose…',clear:'Clear',hNum:'Ticket #',hClient:'Client',hType:'Request type',hAsset:'Asset',hAssetNum:'Asset number',hAssetType:'Asset type',hDesc:'Description',hFollow:'Follow-up(s)',hOpened:'Opened',hDone:'Completed',hDays:'Days',hStatus:'Status',
  showMore:'Show more',saveNow:'Save',savedNow:x=>'Saved to your file at '+x,saveNeedFolder:'Choose a save folder first so your tickets can be written to a file.',showAll:'Show all',moreLeft:n=>'Show 10 more ('+n+' left)',color:'Color',colorH:'Page color',colorP:'Choose the main color of your page: buttons, tabs and charts use it.',custom:'Custom color',reset:'Default',notes:'Notes',templates:'Templates',nNew:'New note',nSearch:'Search notes…',nTitlePh:'Title',nBodyPh:'Write your note here…',nUntitled:'Untitled note',nEmpty:'No notes yet. Keep procedures, useful numbers, reminders and contacts here.',pin:'Pin',unpin:'Unpin',nDelH:'Delete this note?',nDeleted:'Note deleted',edited:x=>'Edited '+x,tTickets:'Ticket templates',tTicketsP:'A ready-made ticket: Use opens a new ticket already filled in.',tMsgs:'Message templates',tMsgsP:'Text for emails or Teams. {client}, {first}, {asset}, {ticket} and {date} are filled in when you copy.',tAdd:'Add',use:'Use',edit:'Edit',copy:'Copy',copied:'Copied: paste it in your email or Teams',tName:'Template name',tBody:'Message',tEditT:'Ticket template',tEditM:'Message template',tDeleted:'Template deleted',copyP:'Fill in the details, check the message, then copy it.',pickMsg:'Choose a message',noMsgs:'No message templates yet. Add some in the Templates tab.',message:'Message',tNone:'No templates yet.',tHint:'Placeholders: {client} {first} {asset} {ticket} {date}',copyFail:'Could not copy. Select the text and press Ctrl+C.',byType:'Completed by request type',byAsset:'Completed by asset type',openByType:'Not completed, by request type',delete:'Delete',cancel:'Cancel',save:'Save',undo:'Undo',complete:'Complete',
- kOpen:'Open, in progress or pending',kLate:'Open more than 7 days',kMonth:'Completed this month',kYear:'Completed this year',kAvg:'Average days to complete',
+ kOpen:'Open, in progress or pending',sAll:'All tickets',sOpen:'Open',sPending:'Pending',sLate:'Over 7 days',sWeek:'Completed this week',sMonth:'This month',hDate:'Date',theme:'Theme',language:'Language',savedAll:x=>'Everything saved ✓ '+x+' · copy in Backups',savedShort:x=>'Saved '+x,kLate:'Open more than 7 days',kMonth:'Completed this month',kYear:'Completed this year',kAvg:'Average days to complete',
  cAll:'All',cActive:'Not completed',cLate:'Over 7 days',cDone:'Completed',editTicket:'Edit ticket',newT:'New ticket',
  perMonth:y=>'Completed per month, '+y,saved:'Ticket saved',deleted:'Ticket deleted',completed:'Marked completed today',none:'No tickets match these filters.',
  emptyH:'Your ticket log is empty',emptyP:'Import your Excel file to bring in your history, or add your first ticket.',
@@ -357,7 +428,7 @@ const T={en:{title:'Ticket Log',subtitle:'IT asset tickets',newTicket:'New ticke
 fr:{title:'Suivi des tickets',subtitle:'Tickets d’actifs informatiques',newTicket:'Nouveau ticket',import:'Importer Excel',export:'Exporter Excel',dark:'Sombre',light:'Clair',tickets:'Tickets',dashboard:'Tableau de bord',
  search:'Rechercher n° de ticket, client, n° d’actif, description…',allTypes:'Tous les types de demande',filterBy:'Filtrer par',sortBy:'Trier par',newest:'Plus récent au plus ancien',oldest:'Plus ancien au plus récent',fbNone:'Rien (tout afficher)',fbMonth:'Mois complété',pick:'Choisir…',clear:'Effacer',hNum:'N° de ticket',hClient:'Client',hType:'Type de demande',hAsset:'Actif',hAssetNum:'N° d’actif',hAssetType:'Type d’actif',hDesc:'Description',hFollow:'Suivi(s)',hOpened:'Ouvert le',hDone:'Complété le',hDays:'Jours',hStatus:'Statut',
  showMore:'Afficher plus',saveNow:'Enregistrer',savedNow:x=>'Enregistré dans ton fichier à '+x,saveNeedFolder:'Choisis d’abord un dossier de sauvegarde pour que tes tickets soient écrits dans un fichier.',showAll:'Tout afficher',moreLeft:n=>'Afficher 10 de plus ('+n+' restants)',color:'Couleur',colorH:'Couleur de la page',colorP:'Choisis la couleur principale de ta page : boutons, onglets et graphiques.',custom:'Couleur personnalisée',reset:'Par défaut',notes:'Notes',templates:'Modèles',nNew:'Nouvelle note',nSearch:'Rechercher dans les notes…',nTitlePh:'Titre',nBodyPh:'Écris ta note ici…',nUntitled:'Note sans titre',nEmpty:'Pas encore de notes. Garde ici tes procédures, numéros utiles, rappels et contacts.',pin:'Épingler',unpin:'Désépingler',nDelH:'Supprimer cette note?',nDeleted:'Note supprimée',edited:x=>'Modifiée le '+x,tTickets:'Modèles de tickets',tTicketsP:'Un ticket tout prêt : Utiliser ouvre un nouveau ticket déjà rempli.',tMsgs:'Modèles de messages',tMsgsP:'Textes pour courriels ou Teams. {client}, {first}, {asset}, {ticket} et {date} sont remplis quand tu copies.',tAdd:'Ajouter',use:'Utiliser',edit:'Modifier',copy:'Copier',copied:'Copié : colle-le dans ton courriel ou Teams',tName:'Nom du modèle',tBody:'Message',tEditT:'Modèle de ticket',tEditM:'Modèle de message',tDeleted:'Modèle supprimé',copyP:'Remplis les infos, vérifie le message, puis copie-le.',pickMsg:'Choisir un message',noMsgs:'Pas encore de modèles de messages. Ajoutes-en dans l’onglet Modèles.',message:'Message',tNone:'Pas encore de modèles.',tHint:'Champs automatiques : {client} {first} {asset} {ticket} {date}',copyFail:'Impossible de copier. Sélectionne le texte et fais Ctrl+C.',byType:'Complétés par type de demande',byAsset:'Complétés par type d’actif',openByType:'Non complétés, par type de demande',delete:'Supprimer',cancel:'Annuler',save:'Enregistrer',undo:'Annuler',complete:'Compléter',
- kOpen:'Ouverts, en cours ou en attente',kLate:'Ouverts depuis plus de 7 jours',kMonth:'Complétés ce mois-ci',kYear:'Complétés cette année',kAvg:'Délai moyen (jours)',
+ kOpen:'Ouverts, en cours ou en attente',sAll:'Tous les tickets',sOpen:'Ouverts',sPending:'En attente',sLate:'Plus de 7 jours',sWeek:'Complétés cette semaine',sMonth:'Ce mois-ci',hDate:'Date',theme:'Thème',language:'Langue',savedAll:x=>'Tout est sauvegardé ✓ '+x+' · copie dans Backups',savedShort:x=>'Enregistré '+x,kLate:'Ouverts depuis plus de 7 jours',kMonth:'Complétés ce mois-ci',kYear:'Complétés cette année',kAvg:'Délai moyen (jours)',
  cAll:'Tous',cActive:'Non complétés',cLate:'Plus de 7 jours',cDone:'Complétés',editTicket:'Modifier le ticket',newT:'Nouveau ticket',
  perMonth:y=>'Complétés par mois, '+y,saved:'Ticket enregistré',deleted:'Ticket supprimé',completed:'Complété aujourd’hui',none:'Aucun ticket ne correspond à ces filtres.',
  emptyH:'Ton suivi est vide',emptyP:'Importe ton fichier Excel pour récupérer ton historique, ou ajoute ton premier ticket.',
@@ -404,27 +475,24 @@ function applyLang(){
  $('fSort').innerHTML=`<option value="new">${esc(t('newest'))}</option><option value="old">${esc(t('oldest'))}</option>`;$('fSort').value=sortDir;$('fRType').innerHTML=opt(TYPES,'—');$('fAType').innerHTML=opt(ATYPES,'—');$('fStatus').innerHTML=opt(STATUSES);
 ['fRType','fAType','fStatus'].forEach((i,k)=>{$(i).value=keep[k]||(i==='fStatus'?'Open':'')});
  $('foot').textContent=t('foot');
- $('ver').textContent=t('ver')+' '+APP_VERSION+' · '+fmt(APP_DATE);
+ $('ver').textContent=t('ver')+' '+APP_VERSION+' · '+fmt(APP_DATE);$('mVer').textContent=$('ver').textContent;
  render();
 }
 function savePrefs(){LS('tl_lang',lang);LS('tl_theme',theme);LS('tl_acc',accent);queueWrite()}
 
+const weekStart=()=>{const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const FILT={all:()=>true,open:x=>x.status==='Open'||x.status==='In Progress',pending:x=>x.status==='Pending',late:x=>late(x),
+ week:x=>x.status==='Completed'&&(x.completed||'')>=weekStart(),month:x=>x.status==='Completed'&&(x.completed||'').startsWith(todayStr().slice(0,7)),
+ active:x=>x.status!=='Completed',done:x=>x.status==='Completed'};
 function kpis(){
- const now=todayStr(),ym=now.slice(0,7),y=now.slice(0,4);
- const active=tickets.filter(x=>x.status!=='Completed').length, lt=tickets.filter(late).length;
- const mo=tickets.filter(x=>x.status==='Completed'&&(x.completed||'').startsWith(ym)).length;
- const yr=tickets.filter(x=>x.status==='Completed'&&(x.completed||'').startsWith(y)).length;
- const ds=tickets.filter(x=>x.status==='Completed'&&x.opened&&x.completed).map(days);
- const avg=ds.length?(ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(1):'–';
- $('kpis').innerHTML=[['active',active,'kOpen'],['late',lt,'kLate',lt>0],['month',mo,'kMonth'],['year',yr,'kYear'],['avg',avg,'kAvg']]
-  .map(([f,v,l,a])=>`<button class="kpi${a?' alert':''}" data-f="${f}"><b>${esc(v)}</b><span>${esc(t(l))}</span></button>`).join('');
+ const c=k=>tickets.filter(FILT[k]).length, lt=c('late');
+ const it=(f,l,a)=>`<button class="stat${a?' alert':''}" data-f="${f}" aria-pressed="${filter===f}"><b>${c(f)}</b><span>${esc(t(l))}</span></button>`;
+ $('kpis').innerHTML=it('all','sAll')+'<span class="sep"></span>'+it('open','sOpen')+it('pending','sPending')+(lt?it('late','sLate',1):'')+'<span class="sep"></span>'+it('week','sWeek')+it('month','sMonth');
 }
 function visible(){
  const s=q.trim().toLowerCase(), now=todayStr();
  return tickets.filter(x=>{
-  if(filter==='active'&&x.status==='Completed')return false;
-  if(filter==='late'&&!late(x))return false;
-  if(filter==='done'&&x.status!=='Completed')return false;
+  if(!(FILT[filter]||FILT.all)(x))return false;
   if(fBy&&fVal){if(fBy==='month'){if(!(x.completed||'').startsWith(fVal))return false}else if(String(x[fBy]||'').trim()!==fVal)return false}
   if(s&&![x.num,x.client,x.asset,x.desc,x.follow].join(' ').toLowerCase().includes(s))return false;
   return true;
@@ -455,9 +523,9 @@ function renderList(){
   const d=days(x);
   return `<tr tabindex="0" data-id="${esc(x.id)}" class="${late(x)?'late':''}">
   <td class="c-num nw mono">${esc(x.num||'—')}</td><td class="c-client">${esc(x.client)}</td><td class="c-type">${esc(tr(x.type||''))}</td>
-  <td class="c-asset nw mono">${esc(x.asset)}</td><td class="c-desc desc"><div>${esc(x.desc)}</div></td><td class="c-opened nw">${fmt(x.opened)}</td>
-  <td class="c-done nw">${fmt(x.completed)}</td><td class="c-days num">${d===null?'':d}</td>
   <td class="c-st"><div class="stc"><span class="st ${esc((x.status||'').replace(/\s/g,''))}">${esc(tr(x.status||''))}</span>${late(x)?`<span class="late-tag">${d}d</span>`:''}</div></td>
+  <td class="c-date nw">${fmt(x.status==='Completed'?(x.completed||x.opened):x.opened)}</td>
+  <td class="c-desc desc" title="${esc(x.desc)}"><div>${esc(x.desc)}</div></td>
   <td class="c-act">${x.status!=='Completed'&&!readOnly?`<button class="btn sm go" data-done="${esc(x.id)}">✓ ${esc(t('complete'))}</button>`:''}</td></tr>`}).join('');
  $('moreBox').classList.toggle('hide',list.length<=limit);$('bMore').textContent=t('moreLeft')(Math.max(0,list.length-limit));
  const eb=$('emptyBox');
@@ -487,9 +555,11 @@ function render(){
  if(!tpls)tpls=seedTemplates();
  kpis();if(view==='list')renderList();else if(view==='dash')renderDash();else if(view==='notes')renderNotes();else renderTpl();
  [['tabList','list','vList'],['tabDash','dash','vDash'],['tabNotes','notes','vNotes'],['tabTpl','tpl','vTpl']].forEach(([tb,v,sec])=>{$(tb).setAttribute('aria-selected',view===v);$(sec).classList.toggle('hide',view!==v)});
- $('kpis').classList.toggle('hide',view==='notes'||view==='tpl');
+ $('kpis').classList.toggle('hide',view!=='list');
  const st=$('status');
- if(fstate==='ok'){st.className='note';st.innerHTML='<span class="dot"></span>'+esc(lastSave?t('savedAt')(lastSave.toLocaleTimeString(lang==='fr'?'fr-CA':'en-CA',{hour:'2-digit',minute:'2-digit'})):'')}
+ $('saveInfo').innerHTML=fstate==='ok'&&lastSave?'<span class="dot"></span>'+esc(t('savedShort')(lastSave.toLocaleTimeString(lang==='fr'?'fr-CA':'en-CA',{hour:'2-digit',minute:'2-digit'}))):'';
+ st.classList.toggle('hide',fstate==='ok');
+ if(fstate==='ok'){st.className='note hide';st.textContent=''}
  else if(fstate==='wait'){st.className='note';st.textContent=t('fWait')}
  else if(fstate==='unsupported'){st.className='note warn';st.textContent=t('fUnsup')}
  else{st.className='note warn';st.innerHTML=esc(t(fstate==='perm'?'fPerm':'fNone'))+' <button class="btn sm pri" id="bConn">'+esc(t(fstate==='perm'?'reconnect':'choose'))+'</button>'}
@@ -509,6 +579,11 @@ async function writeFile(d,name,text){const h=await d.getFileHandle(name,{create
 async function readFile(d,name){try{const h=await d.getFileHandle(name);return await (await h.getFile()).text()}catch(e){return null}}
 const stamp=()=>{const d=new Date();return todayStr()+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())};
 async function backupNow(label){const cur=await readFile(dir,DATA);if(!cur)return;const bd=await dir.getDirectoryHandle('Backups',{create:true});await writeFile(bd,'TicketLog-'+label+'-'+stamp()+'.json',cur)}
+async function pruneManual(){
+ const bd=await dir.getDirectoryHandle('Backups',{create:true});const names=[];
+ for await(const [n,h] of bd.entries())if(h.kind==='file'&&/^TicketLog-manual-.*\.json$/.test(n))names.push(n);
+ names.sort();for(const n of names.slice(0,Math.max(0,names.length-50)))try{await bd.removeEntry(n)}catch(e){}
+}
 async function dailyBackup(){
  const day=todayStr();const bd=await dir.getDirectoryHandle('Backups',{create:true});const name='TicketLog-backup-'+day+'.json';
  if(await readFile(bd,name))return;const cur=await readFile(dir,DATA);if(!cur)return;
@@ -552,7 +627,8 @@ async function showBackups(){
  if(fstate!=='ok'){modal(t('bkH'),t('bkNeed'),[[t('cancel'),'',closeModal],[t('choose'),'pri',()=>{closeModal();chooseDir()}]]);return}
  const list=[];
  try{const bd=await dir.getDirectoryHandle('Backups',{create:true});for await(const [n,h] of bd.entries())if(h.kind==='file'&&/^TicketLog-.*\.json$/.test(n))list.push([n,h])}catch(e){}
- list.sort((a,b)=>b[0].localeCompare(a[0]));
+ const bkey=n=>(n.match(/\d{4}-\d{2}-\d{2}(_\d{6})?/)||[''])[0].padEnd(17,'_');
+ list.sort((a,b)=>bkey(b[0]).localeCompare(bkey(a[0]))||b[0].localeCompare(a[0]));
  modal(t('bkH'),list.length?t('bkP'):t('bkNone'),[[t('close'),'',closeModal]]);
  const box=$('mList');
  for(const [n,h] of list.slice(0,60)){
@@ -929,10 +1005,17 @@ async function saveNow(){
  if(fstate!=='ok'){if(fstate==='perm'){await reconnect()}else{modal(t('saveNow'),t('saveNeedFolder'),[[t('cancel'),'',closeModal],[t('choose'),'pri',()=>{closeModal();chooseDir()}]]);return}}
  if(fstate!=='ok')return;
  clearTimeout(wq);dirty=true;await flush();
- if(fstate==='ok'&&lastSave)toast(t('savedNow')(lastSave.toLocaleTimeString(lang==='fr'?'fr-CA':'en-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit'})));
+ if(fstate!=='ok'||!lastSave)return;
+ let copied=true;try{await backupNow('manual');await pruneManual()}catch(e){copied=false}
+ const tm=lastSave.toLocaleTimeString(lang==='fr'?'fr-CA':'en-CA',{hour:'2-digit',minute:'2-digit'});
+ toast(copied?t('savedAll')(tm):t('savedNow')(tm));
 }
 /* ---------- events ---------- */
 $('bNew').onclick=()=>openDrawer();
+const setMenu=on=>{$('menu').classList.toggle('on',on);$('bMenu').setAttribute('aria-expanded',on)};
+$('bMenu').onclick=e=>{e.stopPropagation();setMenu(!$('menu').classList.contains('on'))};
+$('menu').onclick=e=>{if(e.target.closest('#bImport,#bExport,#bFolder,#bBackups,#bColor'))setMenu(false);e.stopPropagation()};
+document.addEventListener('click',()=>setMenu(false));
 $('bImport').onclick=()=>$('file').click();
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)};
 $('bExport').onclick=exportFile;
@@ -960,7 +1043,7 @@ $('tAddT').onclick=()=>editTpl(null,'ticket');$('tAddM').onclick=()=>editTpl(nul
 $('vTpl').onclick=e=>{const u=e.target.closest('[data-use]'),c=e.target.closest('[data-copy]'),ed=e.target.closest('[data-edit]');if(u)useTpl(u.dataset.use);else if(c)copyDialog(c.dataset.copy);else if(ed)editTpl(ed.dataset.edit)};
 $('dMsg').onclick=pickMessage;
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;limit=10;render()}};
-$('kpis').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;view='list';filter=f==='active'?'active':f==='late'?'late':f==='avg'?'all':'done';render()};
+$('kpis').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;view='list';filter=(filter===f?'all':f);limit=10;render()};
 $('emptyBox').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;b.dataset.act==='import'?$('file').click():openDrawer()};
 $('rows').onclick=e=>{const d=e.target.closest('[data-done]');if(d){e.stopPropagation();complete(d.dataset.done);return}
  const r=e.target.closest('tr[data-id]');if(r)openDrawer(tickets.find(x=>x.id===r.dataset.id))};
@@ -970,6 +1053,7 @@ $('form').onsubmit=e=>{e.preventDefault();saveDrawer()};
 $('fStatus').onchange=()=>{if($('fStatus').value==='Completed'&&!$('fDone').value)$('fDone').value=todayStr()};
 $('ov').onclick=()=>{if($('modal').classList.contains('on'))return;closeDrawer()};
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('menu').classList.contains('on')){setMenu(false);$('bMenu').focus();return}
  if(e.key==='Escape'){if($('modal').classList.contains('on')&&$('mRow').children.length)closeModal();else if($('drawer').classList.contains('on'))closeDrawer()}
  if(e.key==='n'&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('drawer').classList.contains('on')&&!$('modal').classList.contains('on')){e.preventDefault();view==='notes'?newNote():openDrawer()}
  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&$('drawer').classList.contains('on'))saveDrawer();
